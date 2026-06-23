@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحاضرة الثالثة — الجداول القانونية الاحترافية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f8f4ed; --cream-dark: #ede8de; --ink: #1c1a17; --ink-mid: #4a4540;
+  --ink-soft: #7a7268; --rule: #cfc8ba; --gold: #9c7c2e; --gold-light: #c9a84c;
+  --gold-bg: rgba(156,124,46,0.08); --red: #8b2020; --red-bg: #fdf0f0;
+  --green: #1e5c3a; --green-bg: #edf5f0; --blue: #1a3a6b; --blue-bg: #eef2f9;
+  --code-bg: #1c1a17; --code-txt: #e8e2d8;
+}
+*,*::before,*::after{box-sizing:border-box;}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo',sans-serif;font-size:16px;line-height:1.85;}
+.page{max-width:960px;margin:0 auto;padding:0 24px 100px;}
+
+.cover{background:var(--ink);color:var(--cream);padding:64px 48px 48px;margin:0 -24px 60px;position:relative;overflow:hidden;}
+.cover::before{content:'⚖';position:absolute;left:-40px;top:-40px;font-size:260px;opacity:0.04;line-height:1;}
+.cover .meta{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);margin-bottom:20px;}
+.cover h1{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,50px);font-weight:900;margin:0 0 12px;line-height:1.2;color:#fff;}
+.cover .sub{color:rgba(248,244,237,0.65);font-size:17px;margin:0 0 36px;}
+.cover-pills{display:flex;flex-wrap:wrap;gap:10px;}
+.pill{border:1px solid rgba(201,168,76,0.4);color:var(--gold-light);font-family:'JetBrains Mono',monospace;font-size:11px;padding:5px 14px;border-radius:20px;letter-spacing:1px;}
+
+.progress-strip{display:flex;gap:0;margin-bottom:56px;border:1px solid var(--rule);border-radius:8px;overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:11px;}
+.ps-item{flex:1;padding:10px 12px;text-align:center;color:var(--ink-soft);border-left:1px solid var(--rule);background:#fff;}
+.ps-item:last-child{border-left:none;}
+.ps-item.done{background:var(--green-bg);color:var(--green);}
+.ps-item.active{background:var(--ink);color:var(--gold-light);font-weight:700;}
+.ps-item .ps-num{display:block;font-size:16px;font-weight:700;margin-bottom:2px;}
+
+section{margin-bottom:64px;}
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px;padding-bottom:12px;border-bottom:2.5px solid var(--ink);}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--gold);border:2px solid var(--gold);border-radius:4px;padding:4px 8px;white-space:nowrap;margin-top:4px;}
+.sec-head h2{margin:0;font-size:clamp(20px,3vw,28px);font-weight:900;line-height:1.25;}
+.sec-head .sec-why{font-size:13px;color:var(--ink-soft);margin-top:4px;font-weight:400;}
+p{margin:0 0 14px;}
+h3{margin:20px 0 12px;font-size:18px;}
+
+.def-box{background:var(--blue-bg);border-right:4px solid var(--blue);border-radius:0 8px 8px 0;padding:16px 20px;margin:14px 0;font-size:15px;}
+.def-box .def-term{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:var(--blue);letter-spacing:1px;display:block;margin-bottom:4px;}
+.callout{background:var(--gold-bg);border:1.5px solid var(--gold);border-radius:10px;padding:18px 22px;margin:18px 0;font-size:15px;}
+.callout .c-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700;text-transform:uppercase;display:block;margin-bottom:6px;}
+.warn{background:var(--red-bg);border-right:4px solid var(--red);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0;font-size:15px;}
+.warn .w-tag{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--red);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;}
+.tip{background:var(--green-bg);border-right:4px solid var(--green);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0;font-size:15px;}
+.tip .t-tag{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--green);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;}
+
+.path{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:13px;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:7px 14px;margin:6px 0 12px;direction:ltr;flex-wrap:wrap;}
+.path .arr{color:var(--gold);font-weight:700;}
+.key{display:inline-block;font-family:'JetBrains Mono',monospace;background:var(--ink);color:var(--cream);font-size:12px;font-weight:700;padding:3px 10px;border-radius:5px;margin:0 2px;direction:ltr;white-space:nowrap;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:18px 0;}
+@media(max-width:680px){.grid-2,.grid-3{grid-template-columns:1fr;}.progress-strip{flex-direction:column;}.ps-item{border-left:none;border-top:1px solid var(--rule);}}
+.card{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:18px 20px;}
+.card .c-icon{font-size:24px;margin-bottom:8px;display:block;}
+.card h3{margin:0 0 8px;font-size:16px;font-weight:700;}
+.card p{margin:0;color:var(--ink-mid);font-size:14px;}
+
+.sc-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;}
+.sc-table th{text-align:right;padding:10px 12px;border-bottom:2px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);}
+.sc-table td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;}
+.sc-table tr:hover td{background:var(--cream-dark);}
+.sc-law{font-size:12px;color:var(--blue);background:var(--blue-bg);border-radius:4px;padding:2px 8px;display:inline-block;margin-top:3px;}
+
+dl.glossary{margin:0;}
+dl.glossary>div{display:grid;grid-template-columns:200px 1fr;gap:14px;padding:14px 6px;border-bottom:1px solid var(--rule);align-items:start;}
+@media(max-width:600px){dl.glossary>div{grid-template-columns:1fr;gap:2px;}}
+dl.glossary dt{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--blue);direction:ltr;text-align:left;}
+dl.glossary dd{margin:0;font-size:15px;}
+
+.example{border:1.5px solid var(--rule);border-radius:10px;overflow:hidden;margin:20px 0;}
+.example .ex-head{background:var(--ink);color:var(--gold-light);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:10px 18px;}
+.example .ex-body{background:#fff;padding:20px 22px;font-size:15px;}
+.example .ex-body h4{margin:0 0 10px;font-size:15px;color:var(--ink-mid);}
+
+.drill{background:var(--ink);color:var(--cream);border-radius:10px;padding:22px 24px;margin:22px 0;}
+.drill .drill-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-light);margin-bottom:10px;display:block;}
+.drill h4{margin:0 0 10px;color:#fff;font-size:16px;}
+.drill ol{margin:0;padding-right:20px;font-size:14.5px;color:rgba(248,244,237,0.85);}
+.drill li{margin-bottom:7px;}
+.drill .drill-time{margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold-light);}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:18px 0;}
+@media(max-width:620px){.compare{grid-template-columns:1fr;}}
+.compare>div{padding:20px;}
+.compare .bad{background:var(--red-bg);}
+.compare .good{background:var(--green-bg);border-right:1px solid var(--rule);}
+.compare h4{margin:0 0 10px;font-size:14px;font-weight:700;}
+.compare ul{margin:0;padding-right:18px;font-size:14px;color:var(--ink-mid);}
+.compare li{margin-bottom:7px;}
+
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+.checklist li{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:12px 16px;font-size:15px;}
+.check-box{width:20px;height:20px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;margin-top:3px;}
+
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0;}
+@media(max-width:620px){.q-grid{grid-template-columns:1fr;}}
+.q-card{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:18px 20px;}
+.q-card h3{margin:0 0 12px;font-size:15px;font-weight:700;}
+.q-card ol{margin:0;padding-right:20px;font-size:14px;color:var(--ink-mid);}
+.q-card li{margin-bottom:8px;}
+
+.recap{border:2px dashed var(--green);border-radius:10px;background:var(--green-bg);padding:20px 24px;margin-bottom:48px;}
+.recap .r-tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--green);font-weight:700;text-transform:uppercase;display:block;margin-bottom:8px;}
+
+/* ─── TABLE DEMO STYLES ─── */
+.tbl-demo{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;}
+.tbl-demo th{background:var(--ink);color:var(--cream);padding:10px 14px;text-align:right;font-weight:700;}
+.tbl-demo td{padding:10px 14px;border:1px solid var(--rule);vertical-align:top;}
+.tbl-demo tr:nth-child(even) td{background:var(--cream-dark);}
+.tbl-demo .merged{background:var(--blue-bg);font-weight:700;color:var(--blue);}
+
+/* table anatomy diagram */
+.tbl-anatomy{margin:20px auto;max-width:480px;}
+.tbl-anatomy table{width:100%;border-collapse:collapse;font-size:13px;box-shadow:4px 4px 0 var(--cream-dark);}
+.tbl-anatomy .th-cell{background:var(--blue);color:#fff;padding:9px 12px;text-align:center;font-weight:700;position:relative;}
+.tbl-anatomy .td-cell{border:1.5px solid var(--rule);padding:9px 12px;text-align:center;background:#fff;position:relative;}
+.tbl-anatomy .active-cell{border:2.5px solid var(--gold)!important;background:var(--gold-bg);}
+.tbl-anatomy .label{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);font-weight:700;letter-spacing:1px;margin-top:4px;}
+
+/* styles anatomy labels */
+.anatomy-wrap{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin:18px 0;}
+.anatomy-legend{flex:1;min-width:180px;}
+.anatomy-legend .al-item{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;}
+.anatomy-legend .al-swatch{width:14px;height:14px;border-radius:3px;flex-shrink:0;}
+
+footer{text-align:center;padding:24px;border-top:1px solid var(--rule);margin-top:60px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:var(--ink-soft);text-transform:uppercase;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══ COVER ══ -->
+<header class="cover">
+  <div class="meta">Sunshine T Academy · Word Skills · كليات الحقوق · المحاضرة الثالثة</div>
+  <h1>الجداول القانونية<br>الاحترافية</h1>
+  <p class="sub">إنشاء الجداول — التنسيق المتقدم — دمج الخلايا — الجداول المقارِنة في البحوث الحقوقية</p>
+  <div class="cover-pills">
+    <span class="pill">المدة: ساعة ونص</span>
+    <span class="pill">المستوى: متوسط</span>
+    <span class="pill">Word 365</span>
+    <span class="pill">المحاضرة ٣ / ١٠</span>
+  </div>
+</header>
+
+<!-- ══ PROGRESS ══ -->
+<div class="progress-strip">
+  <div class="ps-item done"><span class="ps-num">١</span>الأساسيات ✓</div>
+  <div class="ps-item done"><span class="ps-num">٢</span>البحوث ✓</div>
+  <div class="ps-item active"><span class="ps-num">٣</span>الجداول</div>
+  <div class="ps-item"><span class="ps-num">٤</span>الصور</div>
+  <div class="ps-item"><span class="ps-num">٥</span>الأدوات</div>
+  <div class="ps-item"><span class="ps-num">٦</span>المراسلات</div>
+  <div class="ps-item"><span class="ps-num">٧</span>العقود</div>
+  <div class="ps-item"><span class="ps-num">٨</span>التعاون</div>
+  <div class="ps-item"><span class="ps-num">٩</span>الطباعة</div>
+  <div class="ps-item"><span class="ps-num">١٠</span>المشروع</div>
+</div>
+
+<!-- ══ RECAP ══ -->
+<div class="recap">
+  <span class="r-tag">⚡ مراجعة سريعة من المحاضرة الثانية — ٥ دقايق</span>
+  <p style="margin-bottom:6px">سؤالان تطبيقيان قبل البدء:</p>
+  <ul style="margin:0 0 10px;padding-right:20px;font-size:15px;">
+    <li>كيف تُدرجين فهرساً تلقائياً وما الاختصار لتحديثه؟</li>
+    <li>افتحي ملف الواجب — تحققي من: الفهرس محدَّث؟ الغلاف بلا رقم صفحة؟ Header ظاهر؟</li>
+  </ul>
+  <div class="tip" style="margin:0">
+    <span class="t-tag">الربط بالمحاضرة دي</span>
+    الجداول هي الأداة رقم ١ في البحوث الحقوقية المقارِنة — مقارنة القوانين، الأحكام القضائية، والتشريعات. النهارده هتعرفي تعمليها باحترافية.
+  </div>
+</div>
+
+<!-- ══ 01. WHY TABLES ══ -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num">01</div>
+    <div>
+      <h2>لماذا الجداول ضرورية في البحوث الحقوقية؟</h2>
+      <div class="sec-why">تأسيس الدافع — ٥ دقايق</div>
+    </div>
+  </div>
+
+  <p>في القانون، كثيراً ما تحتاجين لعرض مقارنات بين تشريعات، أو سرد بيانات منظمة، أو تلخيص أحكام قضائية. الجدول هو أوضح وأسرع طريقة لإيصال هذه المعلومات للقارئ.</p>
+
+  <div class="callout">
+    <span class="c-tag">متى يُستخدم الجدول في البحث القانوني</span>
+    مقارنة نصوص قانونية بين دول أو تشريعات مختلفة — جدول بيانات محاكم وأحكام — ملخص أركان الجريمة أو العقد — مقارنة المذاهب الفقهية — جداول العقوبات والغرامات.
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <span class="c-icon">⚖️</span>
+      <h3>الجدول المقارِن</h3>
+      <p>مقارنة القانون المصري بالقانون الفرنسي في مادة معينة — في عمودين متجاورين.</p>
+    </div>
+    <div class="card">
+      <span class="c-icon">📋</span>
+      <h3>جدول البيانات</h3>
+      <p>جدول يحتوي بيانات قضايا: رقم القضية، المحكمة، سنة الحكم، النتيجة.</p>
+    </div>
+    <div class="card">
+      <span class="c-icon">📊</span>
+      <h3>جدول الملخص</h3>
+      <p>تلخيص أركان الجريمة أو شروط العقد في صفوف وأعمدة واضحة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 02. TABLE ANATOMY ══ -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num">02</div>
+    <div>
+      <h2>تشريح الجدول — التعريفات الأساسية</h2>
+      <div class="sec-why">نظري + رسم توضيحي — ١٠ دقايق</div>
+    </div>
+  </div>
+
+  <p>قبل ما تعملي أي جدول، لازم تعرفي مصطلحاته الأساسية. كل كلمة هتشوفيها في قوائم Word بتشير لجزء محدد.</p>
+
+  <!-- anatomy diagram -->
+  <div class="tbl-anatomy">
+    <table>
+      <tr>
+        <td class="th-cell" colspan="4" style="background:var(--ink-mid);color:#fff;font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:1px;">
+          ← الصف الأول / Row 1 (Row Header) →
+        </td>
+      </tr>
+      <tr>
+        <td class="th-cell">العمود 1<br><span style="font-size:10px;opacity:0.7">Column</span></td>
+        <td class="th-cell">العمود 2<br><span style="font-size:10px;opacity:0.7">Column</span></td>
+        <td class="th-cell">العمود 3<br><span style="font-size:10px;opacity:0.7">Column</span></td>
+        <td class="th-cell">العمود 4<br><span style="font-size:10px;opacity:0.7">Column</span></td>
+      </tr>
+      <tr>
+        <td class="td-cell" style="font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--ink-soft)">← Row 2</td>
+        <td class="td-cell active-cell"><strong>خلية<br>Cell</strong><br><span class="label">Row 2, Col 2</span></td>
+        <td class="td-cell">بيانات</td>
+        <td class="td-cell">بيانات</td>
+      </tr>
+      <tr>
+        <td class="td-cell" style="font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--ink-soft)">← Row 3</td>
+        <td class="td-cell">بيانات</td>
+        <td class="td-cell">بيانات</td>
+        <td class="td-cell">بيانات</td>
+      </tr>
+    </table>
+    <div style="text-align:center;font-size:12px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;margin-top:8px">المحيط الكلي = Table | الخط الفاصل = Border | المنطقة الداخلية = Cell</div>
+  </div>
+
+  <!-- definitions grid -->
+  <div class="grid-2">
+    <div>
+      <div class="def-box">
+        <span class="def-term">Row (صف)</span>
+        مجموعة خلايا أفقية في نفس المستوى. الجدول مكوّن من صفوف متراكمة فوق بعض.
+      </div>
+      <div class="def-box">
+        <span class="def-term">Column (عمود)</span>
+        مجموعة خلايا رأسية في نفس المحاذاة. كل عمود له عرض يمكن تغييره مستقلاً.
+      </div>
+      <div class="def-box">
+        <span class="def-term">Cell (خلية)</span>
+        تقاطع الصف والعمود. الوحدة الأساسية للجدول — بتكتبين فيها النص والأرقام.
+      </div>
+    </div>
+    <div>
+      <div class="def-box">
+        <span class="def-term">Border (حدود)</span>
+        الخطوط المحيطة بالجدول وبين الخلايا. يمكن تغيير سُمكها ولونها وشكلها.
+      </div>
+      <div class="def-box">
+        <span class="def-term">Header Row (صف العنوان)</span>
+        الصف الأول من الجدول. عادةً بيكون بخلفية داكنة وخط بولد. Word يميزه تلقائياً.
+      </div>
+      <div class="def-box">
+        <span class="def-term">Cell Padding / Spacing</span>
+        المسافة الداخلية بين نص الخلية وحدودها. تؤثر على راحة القراءة وجمال الجدول.
+      </div>
+    </div>
+  </div>
+
+  <div class="def-box">
+    <span class="def-term">Table Tools — Design & Layout</span>
+    لما تضغطي داخل أي جدول، يظهر تلقائياً في الـ Ribbon تبويبان إضافيان: <strong>Table Design</strong> (للتنسيق والألوان) و <strong>Layout</strong> (للصفوف والأعمدة والخلايا). هذان التبويبان لا يظهران إلا وأنتِ داخل الجدول.
+  </div>
+</section>
+
+<!-- ══ 03. INSERT TABLE ══ -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num">03</div>
+    <div>
+      <h2>إنشاء الجدول — الطرق الثلاث</h2>
+      <div class="sec-why">عملي — ١٢ دقيقة</div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <span class="c-icon">🖱️</span>
+      <h3>طريقة ١ — الشبكة البصرية</h3>
+      <p>Insert → Table → حدّدي عدد الصفوف والأعمدة بالماوس مباشرةً في الشبكة. الأسرع والأسهل للجداول الصغيرة.</p>
+    </div>
+    <div class="card">
+      <span class="c-icon">⌨️</span>
+      <h3>طريقة ٢ — Insert Table</h3>
+      <p>Insert → Table → Insert Table → أدخلي عدد الأعمدة والصفوف يدوياً. مثالية للجداول الكبيرة (أكثر من 8 أعمدة).</p>
+    </div>
+    <div class="card">
+      <span class="c-icon">✏️</span>
+      <h3>طريقة ٣ — Draw Table</h3>
+      <p>Insert → Table → Draw Table → ارسمي الجدول يدوياً بالماوس. للجداول غير المنتظمة الشكل.</p>
+    </div>
+  </div>
+
+  <h3>إدراج جدول بالطريقة الأساسية خطوة بخطوة</h3>
+  <div class="path">Insert <span class="arr">→</span> Table <span class="arr">→</span> Insert Table</div>
+
+  <div class="sc-table" style="overflow-x:auto">
+    <table class="sc-table" style="margin:0">
+      <thead><tr><th>الخطوة</th><th>الإجراء</th><th>النتيجة</th></tr></thead>
+      <tbody>
+        <tr><td><strong>١</strong></td><td>ضعي المؤشر في مكان إدراج الجدول</td><td>موقع الجدول محدد</td></tr>
+        <tr><td><strong>٢</strong></td><td>Insert → Table → Insert Table</td><td>يفتح مربع حوار</td></tr>
+        <tr><td><strong>٣</strong></td><td>Number of columns: أدخلي عدد الأعمدة</td><td>مثلاً: 3 أعمدة</td></tr>
+        <tr><td><strong>٤</strong></td><td>Number of rows: أدخلي عدد الصفوف</td><td>مثلاً: 5 صفوف</td></tr>
+        <tr><td><strong>٥</strong></td><td>AutoFit behavior: اختاري Fixed column width</td><td>الأعمدة بعرض ثابت</td></tr>
+        <tr><td><strong>٦</strong></td><td>اضغطي OK</td><td>الجدول يظهر في المستند</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <span class="t-tag">التنقل داخل الجدول</span>
+    <span class="key">Tab</span> للانتقال للخلية التالية | <span class="key">Shift + Tab</span> للخلية السابقة | <span class="key">Tab</span> في آخر خلية يُضيف صفاً جديداً تلقائياً | الأسهم للتنقل بين الخلايا
+  </div>
+
+  <!-- Example 1 -->
+  <div class="example">
+    <div class="ex-head">📋 مثال ١ — جدول بيانات أحكام قضائية</div>
+    <div class="ex-body">
+      <h4>السيناريو: بحث في "المسؤولية التقصيرية" يتضمن جدول أحكام قضائية بارزة</h4>
+      <p>الجدول المطلوب: 5 أعمدة × 6 صفوف (صف عنوان + 5 أحكام)</p>
+      <table class="tbl-demo">
+        <thead>
+          <tr>
+            <th>رقم الحكم</th>
+            <th>المحكمة</th>
+            <th>سنة الحكم</th>
+            <th>موضوع النزاع</th>
+            <th>منطوق الحكم</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>٤٢٢ لسنة ٧٢ ق</td><td>النقض المدني</td><td>٢٠٠٥</td><td>حوادث السيارات</td><td>الإلزام بالتعويض</td></tr>
+          <tr><td>١١٨٧ لسنة ٧٥ ق</td><td>النقض المدني</td><td>٢٠٠٨</td><td>مسؤولية الطبيب</td><td>نقض الحكم المطعون فيه</td></tr>
+          <tr><td>٣٣٤ لسنة ٧٩ ق</td><td>النقض المدني</td><td>٢٠١١</td><td>مسؤولية المعلم</td><td>رفض الطعن</td></tr>
+          <tr><td>٨٩٦ لسنة ٨١ ق</td><td>النقض المدني</td><td>٢٠١٣</td><td>المنتجات المعيبة</td><td>الإلزام بالتعويض الكامل</td></tr>
+          <tr><td>٢٢١ لسنة ٨٤ ق</td><td>النقض المدني</td><td>٢٠١٦</td><td>مسؤولية البنوك</td><td>إلزام جزئي</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:10px 0 0;font-size:14px;color:var(--ink-soft)">لاحظي: صف العنوان بخلفية داكنة وخط أبيض — هذا يتحقق من Table Design → Header Row.</p>
+    </div>
+  </div>
+
+  <!-- Drill 1 -->
+  <div class="drill">
+    <span class="drill-tag">تدريب ١ — إنشاء جدول أحكام قضائية</span>
+    <h4>أنشئي جدولاً لأحكام قضائية في مادة "عقود البيع":</h4>
+    <ol>
+      <li>Insert → Table → Insert Table: 4 أعمدة، 6 صفوف</li>
+      <li>عناوين الأعمدة: رقم الحكم | المحكمة | سنة الصدور | ملخص الحكم</li>
+      <li>أدخلي 5 أحكام وهمية في الصفوف الخمسة التالية</li>
+      <li>تنقّلي بين الخلايا باستخدام Tab فقط (بدون الماوس)</li>
+      <li>أضيفي صفاً سادساً باستخدام Tab من آخر خلية</li>
+      <li>احفظي: <span class="key">Ctrl + S</span></li>
+    </ol>
+    <div class="drill-time">⏱ الوقت المتوقع: 7 دقايق</div>
+  </div>
+</section>
+
+<!-- ══ 04. TABLE DESIGN ══ -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num">04</div>
+    <div>
+      <h2>تنسيق الجدول — Table Design</h2>
+      <div class="sec-why">نظري + عملي — ١٥ دقيقة</div>
+    </div>
+  </div>
+
+  <p>بمجرد الضغط داخل الجدول، يظهر تبويب <strong>Table Design</strong> في الـ Ribbon. هذا التبويب هو مركز تحكم شكل الجدول بالكامل.</p>
+
+  <h3>أ. Table Style Options — خيارات نمط الجدول</h3>
+  <p>في أقصى يسار تبويب Table Design، مجموعة خانات اختيار تتحكم في أجزاء مميزة من الجدول:</p>
+
+  <table class="sc-table">
+    <thead><tr><th>الخيار</th><th>ما يفعله</th><th>متى تفعّليه</th></tr></thead>
+    <tbody>
+      <tr><td><strong>☑ Header Row</strong></td><td>يُعطي الصف الأول تنسيقاً مميزاً (عادةً داكن + أبيض)</td><td>دائماً — في كل جدول يحتوي عناوين</td></tr>
+      <tr><td><strong>☑ Banded Rows</strong></td><td>يلوّن الصفوف بالتناوب (فاتح/داكن) لسهولة القراءة</td><td>الجداول الطويلة أكثر من 5 صفوف</td></tr>
+      <tr><td><strong>☑ First Column</strong></td><td>يُميّز العمود الأول بخط بولد</td><td>لو العمود الأول يحتوي عناوين الصفوف</td></tr>
+      <tr><td><strong>☐ Last Column</strong></td><td>يُميّز العمود الأخير</td><td>لو العمود الأخير يحتوي إجمالياً أو خلاصة</td></tr>
+      <tr><td><strong>☑ Total Row</strong></td><td>يُميّز الصف الأخير (للمجاميع)</td><td>الجداول التي تحتوي مجاميع أو إجماليات</td></tr>
+    </tbody>
+  </table>
+
+  <h3>ب. Table Styles — أنماط جاهزة</h3>
+  <p>Word يوفر عشرات الأنماط الجاهزة للجداول — اختاري أي نمط وسيتطبق على كل الجدول فوراً:</p>
+  <div class="path">Table Design <span class="arr">→</span> Table Styles Gallery <span class="arr">→</span> اختاري النمط</div>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>Plain Tables</h3>
+      <p>جداول بسيطة بلا ألوان. مناسبة للوثائق الرسمية والمذكرات القانونية.</p>
+    </div>
+    <div class="card">
+      <h3>Grid Tables</h3>
+      <p>جداول بشبكة واضحة وألوان خفيفة. الأشيع في البحوث الجامعية.</p>
+    </div>
+    <div class="card">
+      <h3>List Tables</h3>
+      <p>جداول بصف عنوان بارز. مثالية للبيانات والإحصاءات.</p>
+    </div>
+  </div>
+
+  <h3>ج. Borders — الحدود</h3>
+  <div class="path">Table Design <span class="arr">→</span> Borders <span class="arr">→</span> اختاري نوع الحدود</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>All Borders</h3>
+      <p>حدود في كل الخلايا من كل الجهات. الأكثر استخداماً في الجداول القانونية.</p>
+    </div>
+    <div class="card">
+      <h3>Outside Borders</h3>
+      <p>حدود خارجية فقط حول الجدول كله. يُعطي مظهراً أنيقاً وبسيطاً.</p>
+    </div>
+    <div class="card">
+      <h3>No Border</h3>
+      <p>بلا حدود — الجدول ظاهر على الشاشة فقط (خطوط رمادية خفيفة) ولا يُطبع.</p>
+    </div>
+    <div class="card">
+      <h3>Pen Color + Weight</h3>
+      <p>تغيير لون الحدود وسُمكها. الحد الخارجي أثخن من الداخلي يُعطي احترافية أعلى.</p>
+    </div>
+  </div>
+
+  <h3>د. Shading — التظليل</h3>
+  <p>لتلوين خلايا أو صفوف أو أعمدة بعينها:</p>
+  <div class="path">Table Design <span class="arr">→</span> Shading <span class="arr">→</span> اختاري اللون</div>
+
+  <div class="tip">
+    <span class="t-tag">اختيار الألوان في البحوث الحقوقية</span>
+    ابتعدي عن الألوان الزاهية. استخدمي درجات الرمادي الفاتح والأزرق الخفيف. صف العنوان: رمادي داكن أو أزرق داكن بنص أبيض. باقي الصفوف: أبيض أو رمادي فاتح جداً.
+  </div>
+
+  <!-- Example 2 -->
+  <div class="example">
+    <div class="ex-head">📋 مثال ٢ — جدول مقارنة قانونية منسَّق احترافياً</div>
+    <div class="ex-body">
+      <h4>السيناريو: مقارنة أركان عقد البيع بين القانون المصري والفرنسي</h4>
+      <table class="tbl-demo">
+        <thead>
+          <tr>
+            <th>الركن</th>
+            <th>القانون المصري (م. ٤١٨ مدني)</th>
+            <th>القانون الفرنسي (م. ١٥٨٢ مدني)</th>
+            <th>أوجه الاتفاق</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>التراضي</strong></td>
+            <td>يُشترط تطابق الإيجاب والقبول</td>
+            <td>يُشترط توافق الإرادتين</td>
+            <td>✓ متطابقان</td>
+          </tr>
+          <tr>
+            <td><strong>المحل</strong></td>
+            <td>المبيع + الثمن — كلاهما ركن</td>
+            <td>La chose + Le prix — ركن مزدوج</td>
+            <td>✓ متطابقان</td>
+          </tr>
+          <tr>
+            <td><strong>السبب</strong></td>
+            <td>التزام البائع بنقل الملكية</td>
+            <td>La cause de l'obligation</td>
+            <td>✓ مفهوم مشترك</td>
+          </tr>
+          <tr>
+            <td><strong>الأهلية</strong></td>
+            <td>١٨ سنة ميلادية</td>
+            <td>١٨ سنة ميلادية</td>
+            <td>✓ متطابقان</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin:12px 0 0;font-size:14px;color:var(--ink-soft)">خطوات التنسيق: Table Design → Grid Table 4 Accent 1 → ☑ Header Row → ☑ Banded Rows</p>
+    </div>
+  </div>
+
+  <div class="drill">
+    <span class="drill-tag">تدريب ٢ — تنسيق جدول مقارنة قانونية</span>
+    <h4>أنشئي جدول مقارنة بين نظام الطلاق في القانون المصري والقانون الليبي:</h4>
+    <ol>
+      <li>جدول 3 أعمدة × 5 صفوف: العنصر | القانون المصري | القانون الليبي</li>
+      <li>صفوف البيانات: السن القانوني | الإجراءات | التوثيق | العدة</li>
+      <li>طبّقي Table Style: Grid Table 4 (أو أي نمط رمادي)</li>
+      <li>فعّلي: ☑ Header Row — ☑ Banded Rows</li>
+      <li>غيّري تظليل صف العنوان لأزرق داكن بنص أبيض</li>
+      <li>الحدود: All Borders بسُمك 1pt</li>
+    </ol>
+    <div class="drill-time">⏱ الوقت المتوقع: 8 دقايق</div>
+  </div>
+</section>
+
+<!-- ══ 05. TABLE LAYOUT ══ -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num">05</div>
+    <div>
+      <h2>تخطيط الجدول — Table Layout</h2>
+      <div class="sec-why">إضافة وحذف وضبط — ١٥ دقيقة</div>
+    </div>
+  </div>
+
+  <p>تبويب <strong>Layout</strong> (يظهر بجانب Table Design لما تكوني داخل الجدول) هو مركز التحكم في بنية الجدول — إضافة صفوف وأعمدة، دمج الخلايا، ضبط الأبعاد.</p>
+
+  <h3>أ. إضافة وحذف الصفوف والأعمدة</h3>
+  <table class="sc-table">
+    <thead><tr><th>الإجراء</th><th>الطريقة</th><th>ملاحظة</th></tr></thead>
+    <tbody>
+      <tr><td><strong>إضافة صف أسفل</strong></td><td>Layout → Insert Below | أو Tab من آخر خلية</td><td>الأسرع: Tab</td></tr>
+      <tr><td><strong>إضافة صف أعلى</strong></td><td>Layout → Insert Above</td><td>مفيد لإضافة صف عنوان</td></tr>
+      <tr><td><strong>إضافة عمود يمين</strong></td><td>Layout → Insert Right</td><td>يُدرج عموداً جديداً على يمين العمود المحدد</td></tr>
+      <tr><td><strong>إضافة عمود يسار</strong></td><td>Layout → Insert Left</td><td>يُدرج عموداً جديداً على يسار العمود المحدد</td></tr>
+      <tr><td><strong>حذف صف</strong></td><td>Layout → Delete → Delete Rows</td><td>حدّدي الصف أولاً بالضغط على حافته اليمنى</td></tr>
+      <tr><td><strong>حذف عمود</strong></td><td>Layout → Delete → Delete Columns</td><td>حدّدي العمود أولاً بالضغط على حافته العلوية</td></tr>
+      <tr><td><strong>حذف الجدول كاملاً</strong></td><td>Layout → Delete → Delete Table</td><td>احذري: لا يوجد تراجع إلا بـ Ctrl+Z</td></tr>
+    </tbody>
+  </table>
+
+  <h3>ب. دمج الخلايا وتقسيمها (Merge & Split)</h3>
+
+  <div class="grid-2">
+    <div class="def-box">
+      <span class="def-term">Merge Cells (دمج الخلايا)</span>
+      تحويل خليتين أو أكثر إلى خلية واحدة. يُستخدم لعنوان يمتد على عدة أعمدة.
+      <br><br>
+      <strong>الطريقة:</strong> حدّدي الخلايا المراد دمجها ← Layout → Merge Cells
+    </div>
+    <div class="def-box">
+      <span class="def-term">Split Cells (تقسيم الخلية)</span>
+      تقسيم خلية واحدة إلى عدة خلايا.
+      <br><br>
+      <strong>الطريقة:</strong> انقري على الخلية ← Layout → Split Cells ← حدّدي عدد الأعمدة والصفوف
+    </div>
+  </div>
+
+  <!-- merged table example -->
+  <h4 style="margin:20px 0 12px">مثال على الدمج: جدول أركان الجريمة</h4>
+  <div style="overflow-x:auto">
+    <table class="tbl-demo">
+      <thead>
+        <tr><th colspan="3" style="text-align:center;background:var(--blue);">أركان الجريمة في الفقه الجنائي المصري</th></tr>
+        <tr>
+          <th>الركن</th>
+          <th>التعريف</th>
+          <th>مثال تطبيقي</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="merged" rowspan="2"><strong>الركن الأول<br>الشرعي</strong></td>
+          <td>وجود نص قانوني يُجرِّم الفعل</td>
+          <td>المادة ٢٣٤ عقوبات (القتل العمد)</td>
+        </tr>
+        <tr>
+          <td>مبدأ "لا جريمة ولا عقوبة إلا بنص"</td>
+          <td>تطبيق نص المادة ٦٦ من الدستور</td>
+        </tr>
+        <tr>
+          <td><strong>الركن الثاني<br>المادي</strong></td>
+          <td>السلوك الإجرامي + النتيجة + العلاقة السببية</td>
+          <td>إطلاق النار ← إصابة الضحية ← الوفاة</td>
+        </tr>
+        <tr>
+          <td><strong>الركن الثالث<br>المعنوي</strong></td>
+          <td>القصد الجنائي أو الخطأ غير العمدي</td>
+          <td>نية القتل = قصد جنائي خاص</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;margin-top:6px">الخلية "الركن الأول الشرعي" ممتدة على صفّين — تم ذلك بـ: Layout → Merge Cells</p>
+
+  <h3>ج. ضبط الأبعاد — الارتفاع والعرض</h3>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>تغيير عرض العمود</h3>
+      <p>اسحبي الحد بين العمودين بالماوس — أو Layout → Cell Size → Width: أدخلي القيمة بالسنتيمتر.</p>
+    </div>
+    <div class="card">
+      <h3>توزيع الأعمدة بالتساوي</h3>
+      <p>حدّدي كل الجدول ← Layout → Distribute Columns — تصبح كل الأعمدة بعرض متساوٍ تلقائياً.</p>
+    </div>
+    <div class="card">
+      <h3>AutoFit to Contents</h3>
+      <p>Layout → AutoFit → AutoFit Contents — يضبط عرض كل عمود تلقائياً حسب أطول نص فيه.</p>
+    </div>
+    <div class="card">
+      <h3>AutoFit to Window</h3>
+      <p>Layout → AutoFit → AutoFit Window — يمدد الجدول ليملأ عرض الصفحة بالكامل.</p>
+    </div>
+  </div>
+
+  <h3>د. محاذاة النص داخل الخلايا</h3>
+  <div class="path">Layout <span class="arr">→</span> Alignment</div>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>Align Top Right ✅</h3>
+      <p>النص يبدأ من أعلى يمين الخلية. الافتراضي في الخلايا العربية.</p>
+    </div>
+    <div class="card">
+      <h3>Align Center</h3>
+      <p>توسيط النص رأسياً وأفقياً داخل الخلية. مناسب لصف العنوان.</p>
+    </div>
+    <div class="card">
+      <h3>Text Direction</h3>
+      <p>تغيير اتجاه النص (أفقي / رأسي). مفيد للعناوين في العمود الأول.</p>
+    </div>
+  </div>
+
+  <!-- Example 3 -->
+  <div class="example">
+    <div class="ex-head">📋 مثال ٣ — جدول عقوبات بجدول متقدم (دمج + تنسيق)</div>
+    <div class="ex-body">
+      <h4>السيناريو: بحث في "جرائم الأموال العامة" — جدول عقوبات مدمجة الفئات</h4>
+      <div style="overflow-x:auto">
+        <table class="tbl-demo">
+          <thead>
+            <tr><th colspan="4" style="text-align:center;background:#1a3a6b;">جدول عقوبات جرائم الأموال العامة — وفق قانون العقوبات المصري</th></tr>
+            <tr><th>الجريمة</th><th>المادة القانونية</th><th>نوع العقوبة</th><th>المدة / المقدار</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="merged" rowspan="2"><strong>الاختلاس</strong><br><em style="font-size:12px">م. ١١٢ عقوبات</em></td>
+              <td>م. ١١٢/١</td>
+              <td>السجن</td>
+              <td>لا تقل عن ٣ سنوات</td>
+            </tr>
+            <tr>
+              <td>م. ١١٢/٢ (مع ظروف مشددة)</td>
+              <td>السجن المشدد</td>
+              <td>لا تقل عن ٥ سنوات</td>
+            </tr>
+            <tr>
+              <td><strong>الرشوة</strong><br><em style="font-size:12px">م. ١٠٣ عقوبات</em></td>
+              <td>م. ١٠٣ + ١٠٤</td>
+              <td>السجن المشدد + غرامة</td>
+              <td>٣–١٥ سنة + مساوية للرشوة</td>
+            </tr>
+            <tr>
+              <td><strong>الإضرار بالأموال</strong><br><em style="font-size:12px">م. ١١٦ مكرر</em></td>
+              <td>م. ١١٦ مكرر أ</td>
+              <td>السجن</td>
+              <td>٣–١٠ سنوات</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:12px 0 0;font-size:14px;color:var(--ink-soft)">الخلايا الممتدة على صفين تم دمجها بـ: تحديد الخليتين ← Layout → Merge Cells</p>
+    </div>
+  </div>
+
+  <div class="drill">
+    <span class="drill-tag">تدريب ٣ — جدول متقدم بالدمج والتنسيق</span>
+    <h4>أنشئي جدول عقوبات لجرائم النصب والاحتيال:</h4>
+    <ol>
+      <li>جدول 4 أعمدة × 7 صفوف (صف عنوان رئيسي + صف عناوين أعمدة + 5 جرائم)</li>
+      <li>الصف الأول: ادمجي كل الخلايا ← اكتبي: "جرائم النصب والاحتيال وفق ق.ع. المصري"</li>
+      <li>صف العناوين: الجريمة | المادة | العقوبة | الحد الأقصى</li>
+      <li>أدخلي 5 جرائم من نوعكِ</li>
+      <li>ادمجي أول خليتين في العمود الأول لجريمتين متعلقتين</li>
+      <li>طبّقي Table Style + Header Row + Banded Rows</li>
+      <li>AutoFit to Window لملء عرض الصفحة</li>
+    </ol>
+    <div class="drill-time">⏱ الوقت المتوقع: 10 دقايق</div>
+  </div>
+</section>
+
+<!-- ══ 06. ADVANCED TABLE FEATURES ══ -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num">06</div>
+    <div>
+      <h2>ميزات متقدمة ضرورية للبحوث الحقوقية</h2>
+      <div class="sec-why">٨ دقايق</div>
+    </div>
+  </div>
+
+  <h3>أ. تكرار صف العنوان في كل صفحة</h3>
+  <p>لو الجدول طويل وامتد على أكثر من صفحة — الجدول هيكمل في الصفحة التالية بدون عنوان! الحل:</p>
+  <div class="path">انقري في صف العنوان <span class="arr">→</span> Layout <span class="arr">→</span> Repeat Header Rows</div>
+
+  <div class="callout">
+    <span class="c-tag">ليه ده مهم جداً في الحقوق</span>
+    جدول أحكام قضائية أو جدول مقارنة قد يمتد على 3-4 صفحات. بدون تكرار العنوان، القارئ لن يعرف معنى كل عمود في الصفحات التالية. مطلوب في كل بحث فيه جداول متعددة الصفحات.
+  </div>
+
+  <h3>ب. منع تقسيم الصف على صفحتين</h3>
+  <p>أحياناً يُقسَّم صف الجدول بين صفحتين — وده بيبقى بشع في البحوث الرسمية. الحل:</p>
+  <div class="path">حدّدي الصفوف المراد حمايتها <span class="arr">→</span> Layout <span class="arr">→</span> Properties <span class="arr">→</span> Row <span class="arr">→</span> ازلي ✓ Allow row to break across pages</div>
+
+  <h3>ج. تحويل النص إلى جدول</h3>
+  <p>لو عندكِ نص مفصول بفاصلات أو tabs ومحتاجة تحوليه لجدول:</p>
+  <div class="path">حدّدي النص <span class="arr">→</span> Insert <span class="arr">→</span> Table <span class="arr">→</span> Convert Text to Table</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Separate text at</h3>
+      <p>حدّدي ما يفصل بين الخلايا: Commas (فاصلات) أو Tabs أو أي حرف آخر.</p>
+    </div>
+    <div class="card">
+      <h3>Convert Table to Text</h3>
+      <p>العكس — تحويل جدول موجود إلى نص عادي: Layout → Convert to Text.</p>
+    </div>
+  </div>
+
+  <h3>د. Table Caption — عنوان الجدول</h3>
+  <p>لإضافة عنوان رسمي للجدول (يُستخدم في قائمة الجداول التلقائية لاحقاً):</p>
+  <div class="path">يمين الماوس على الجدول <span class="arr">→</span> Insert Caption <span class="arr">→</span> Label: Table <span class="arr">→</span> اكتبي العنوان</div>
+
+  <div class="tip">
+    <span class="t-tag">قاعدة مهمة في الكتابة الأكاديمية</span>
+    كل جدول في البحث القانوني لازم يكون له عنوان واضح يُكتب فوقه (مثال: "جدول رقم ١: مقارنة أركان عقد البيع") وإشارة إلى المصدر أسفله. هذا الأمر مطلوب في معظم مناهج كليات الحقوق.
+  </div>
+
+  <div class="warn">
+    <span class="w-tag">خطأ شائع — الجداول في الـ RTL</span>
+    في المستندات العربية (RTL)، قد يظهر جدول Word بمحاذاة خاطئة. تأكدي دائماً أن:
+    اتجاه النص في الخلية صح (Home → RTL) وأن ترتيب الأعمدة منطقي من اليمين لليسار.
+  </div>
+</section>
+
+<!-- ══ 07. SHORTCUTS ══ -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num">07</div>
+    <div>
+      <h2>الاختصارات — جدول مرجعي شامل</h2>
+      <div class="sec-why">احتفظي بهذه الصفحة دائماً</div>
+    </div>
+  </div>
+
+  <h3 style="margin:0 0 12px">أولاً: التنقل داخل الجدول</h3>
+  <table class="sc-table">
+    <thead><tr><th>الاختصار</th><th>الوظيفة</th><th>ملاحظة</th></tr></thead>
+    <tbody>
+      <tr><td><span class="key">Tab</span></td><td>الانتقال للخلية التالية</td><td>في آخر خلية: يُضيف صفاً جديداً</td></tr>
+      <tr><td><span class="key">Shift + Tab</span></td><td>الانتقال للخلية السابقة</td><td>—</td></tr>
+      <tr><td><span class="key">Alt + Home</span></td><td>أول خلية في الصف</td><td>—</td></tr>
+      <tr><td><span class="key">Alt + End</span></td><td>آخر خلية في الصف</td><td>—</td></tr>
+      <tr><td><span class="key">Alt + Page Up</span></td><td>أول خلية في العمود</td><td>—</td></tr>
+      <tr><td><span class="key">Alt + Page Down</span></td><td>آخر خلية في العمود</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h3>ثانياً: تحديد أجزاء الجدول</h3>
+  <table class="sc-table">
+    <thead><tr><th>الإجراء</th><th>الطريقة</th></tr></thead>
+    <tbody>
+      <tr><td><strong>تحديد خلية</strong></td><td>انقري عند حافة الخلية اليسرى حتى يتحول المؤشر لسهم أسود</td></tr>
+      <tr><td><strong>تحديد صف</strong></td><td>انقري على الهامش الأيمن خارج الجدول على مستوى الصف</td></tr>
+      <tr><td><strong>تحديد عمود</strong></td><td>انقري على الحد العلوي من العمود حتى يتحول المؤشر لسهم أسود للأسفل</td></tr>
+      <tr><td><strong>تحديد الجدول كله</strong></td><td>انقري على أيقونة ⊞ التي تظهر في أعلى يسار الجدول</td></tr>
+      <tr><td><strong>تحديد عدة خلايا</strong></td><td>انقري على أول خلية ثم Shift + انقري على آخر خلية</td></tr>
+    </tbody>
+  </table>
+
+  <h3>ثالثاً: الاختصارات الأساسية للجداول</h3>
+  <table class="sc-table">
+    <thead><tr><th>الاختصار</th><th>الوظيفة</th><th>الاستخدام في الحقوق</th></tr></thead>
+    <tbody>
+      <tr><td><span class="key">Tab</span> (آخر خلية)</td><td>إضافة صف جديد</td><td><span class="sc-law">إضافة حكم قضائي جديد</span></td></tr>
+      <tr><td><span class="key">Ctrl + A</span> (داخل الجدول)</td><td>تحديد الجدول كله</td><td><span class="sc-law">تغيير تنسيق كل الجدول دفعة واحدة</span></td></tr>
+      <tr><td><span class="key">Ctrl + Z</span></td><td>تراجع عن آخر إجراء</td><td><span class="sc-law">التراجع عن دمج خاطئ أو حذف عارض</span></td></tr>
+      <tr><td><span class="key">F9</span></td><td>تحديث الأرقام التلقائية</td><td><span class="sc-law">تحديث أرقام الجداول بعد الإضافة</span></td></tr>
+      <tr><td><span class="key">Ctrl + Shift + F9</span></td><td>فصل الحقول التلقائية</td><td><span class="sc-law">تحويل الفهرس/Caption لنص ثابت</span></td></tr>
+      <tr><td><span class="key">Alt + Shift + ↑</span></td><td>تحريك الصف للأعلى</td><td><span class="sc-law">إعادة ترتيب الأحكام القضائية</span></td></tr>
+      <tr><td><span class="key">Alt + Shift + ↓</span></td><td>تحريك الصف للأسفل</td><td><span class="sc-law">إعادة ترتيب بنود الجدول</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══ 08. GLOSSARY ══ -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num">08</div>
+    <div>
+      <h2>قاموس مصطلحات المحاضرة</h2>
+      <div class="sec-why">مرجع سريع للمراجعة</div>
+    </div>
+  </div>
+  <dl class="glossary">
+    <div><dt>Table</dt><dd>الجدول — بنية منظمة من الصفوف والأعمدة لعرض البيانات بشكل منظم ومقارِن.</dd></div>
+    <div><dt>Row / Column / Cell</dt><dd>Row = صف أفقي | Column = عمود رأسي | Cell = الخلية عند تقاطع الصف والعمود.</dd></div>
+    <div><dt>Table Design Tab</dt><dd>تبويب يظهر فقط عند النقر داخل الجدول — للتحكم في الألوان والأنماط والحدود.</dd></div>
+    <div><dt>Layout Tab (Table)</dt><dd>تبويب يظهر فقط عند النقر داخل الجدول — للتحكم في الصفوف والأعمدة والأبعاد.</dd></div>
+    <div><dt>Header Row</dt><dd>صف العنوان — الصف الأول من الجدول. يُميَّز بتنسيق خاص عند تفعيل خيار Header Row.</dd></div>
+    <div><dt>Merge Cells</dt><dd>دمج خليتين أو أكثر في خلية واحدة. يُستخدم لعناوين تمتد على عدة أعمدة أو صفوف.</dd></div>
+    <div><dt>Split Cells</dt><dd>تقسيم خلية واحدة إلى عدة خلايا — عكس الدمج.</dd></div>
+    <div><dt>Banded Rows</dt><dd>تلوين الصفوف بالتناوب (فاتح/داكن) لتسهيل قراءة الجداول الطويلة.</dd></div>
+    <div><dt>AutoFit</dt><dd>ضبط أبعاد الجدول تلقائياً — إما حسب المحتوى أو حسب عرض الصفحة.</dd></div>
+    <div><dt>Repeat Header Rows</dt><dd>تكرار صف العنوان تلقائياً في كل صفحة جديدة عند امتداد الجدول على أكثر من صفحة.</dd></div>
+    <div><dt>Table Caption</dt><dd>عنوان رسمي للجدول يُكتب فوقه أو تحته — يُستخدم لاحقاً في قائمة الجداول التلقائية.</dd></div>
+    <div><dt>Cell Padding</dt><dd>المسافة الداخلية بين نص الخلية وحدودها — تؤثر على مقروئية الجدول.</dd></div>
+    <div><dt>Distribute Columns</dt><dd>توزيع عرض الأعمدة بالتساوي تلقائياً بعد التحديد.</dd></div>
+  </dl>
+</section>
+
+<!-- ══ 09. COMPREHENSIVE FINAL DRILL ══ -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num">09</div>
+    <div>
+      <h2>التدريب الختامي الشامل</h2>
+      <div class="sec-why">تجميع كل مهارات المحاضرة — ١٢ دقيقة</div>
+    </div>
+  </div>
+
+  <div class="drill">
+    <span class="drill-tag">تدريب ختامي — ملحق جداول لبحث قانوني كامل</span>
+    <h4>المطلوب: إنشاء ملحق جداول لبحث "عقود العمل في القانون المصري" يحتوي ثلاثة جداول</h4>
+    <ol>
+      <li><strong>جدول ١ — مقارنة:</strong> جدول 3 أعمدة مقارنة بين حقوق العامل في قانون العمل المصري والإماراتي (5 حقوق) — مع عنوان مدموج وHeader Row</li>
+      <li><strong>جدول ٢ — أحكام:</strong> جدول 4 أعمدة لأحكام قضائية في نزاعات عمالية (6 أحكام) — مع Banded Rows وRepeat Header Rows</li>
+      <li><strong>جدول ٣ — ملخص:</strong> جدول 2 أعمدة لأنواع عقود العمل وخصائصها (4 أنواع) — مع دمج في العمود الأول وتظليل مناسب</li>
+      <li>لكل جدول: أضيفي Caption فوقه (جدول رقم ١ : ...)</li>
+      <li>كل جدول يبدأ من صفحة جديدة بـ <span class="key">Ctrl + Enter</span></li>
+      <li>تأكدي من AutoFit to Window في الجداول الثلاثة</li>
+      <li>احفظي: <span class="key">Ctrl + S</span> باسم "ملحق_جداول_عقود_العمل_اسمك"</li>
+    </ol>
+    <div class="drill-time">⏱ الوقت المتوقع: 12 دقيقة</div>
+  </div>
+</section>
+
+<!-- ══ 10. HOMEWORK ══ -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num">10</div>
+    <div>
+      <h2>الواجب البيتي والمراجعة الذاتية</h2>
+      <div class="sec-why">سلّميه في المحاضرة القادمة</div>
+    </div>
+  </div>
+
+  <h3 style="margin:0 0 14px">الواجب: إضافة ثلاثة جداول لبحث المحاضرة الثانية</h3>
+  <ul class="checklist">
+    <li><div class="check-box"></div>
+      <div><strong>جدول مقارنة قانونية:</strong> أضيفي فصلاً جديداً لبحث المحاضرة الثانية عنوانه "دراسة مقارنة" — جدول فيه مقارنة بين 3 قوانين في 5 عناصر على الأقل — مع Header Row ومحاذاة صحيحة.</div>
+    </li>
+    <li><div class="check-box"></div>
+      <div><strong>جدول أحكام قضائية:</strong> جدول 5 أعمدة بـ 7 أحكام على الأقل — مع Repeat Header Rows وBanded Rows — الجدول يمتد على صفحتين على الأقل.</div>
+    </li>
+    <li><div class="check-box"></div>
+      <div><strong>جدول ملخص:</strong> جدول ملخص في الخاتمة يلخص نتائج البحث — مع دمج خلايا واستخدام ألوان محترمة.</div>
+    </li>
+    <li><div class="check-box"></div>
+      <div><strong>Caption لكل جدول:</strong> Caption فوق كل جدول — "جدول رقم ١: ..."، "جدول رقم ٢: ..."</div>
+    </li>
+    <li><div class="check-box"></div>
+      <div><strong>تحديث الفهرس:</strong> بعد إضافة الجداول، حدّثي الفهرس بـ F9 وتأكدي من صحة أرقام الصفحات.</div>
+    </li>
+  </ul>
+
+  <h3 style="margin:28px 0 14px">أسئلة المراجعة الذاتية</h3>
+  <div class="q-grid">
+    <div class="q-card">
+      <h3>🤔 نظرية</h3>
+      <ol>
+        <li>ما الفرق بين Row و Column و Cell؟</li>
+        <li>ما الفرق بين Table Design و Layout في الـ Ribbon؟</li>
+        <li>لماذا نستخدم Repeat Header Rows؟</li>
+        <li>ما الفرق بين Merge Cells و Split Cells؟</li>
+        <li>ما الفرق بين AutoFit to Contents وAutoFit to Window؟</li>
+        <li>متى نستخدم Banded Rows؟</li>
+      </ol>
+    </div>
+    <div class="q-card">
+      <h3>⌨️ عملية</h3>
+      <ol>
+        <li>كيف أنتقل بين خلايا الجدول بدون الماوس؟</li>
+        <li>كيف أضيف صفاً جديداً في نهاية الجدول؟</li>
+        <li>كيف أدمج خلايا صف العنوان؟</li>
+        <li>كيف أجعل صف العنوان يتكرر في كل صفحة؟</li>
+        <li>كيف أوزع الأعمدة بالتساوي تلقائياً؟</li>
+        <li>كيف أحرك صفاً كاملاً للأعلى؟</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:28px">
+    <span class="c-tag">ما الذي سنتعلمه في المحاضرة الرابعة</span>
+    الصور والمخططات في البحوث القانونية — إدراج الصور، التفاف النص حولها، SmartArt لتمثيل الهياكل القانونية، وتصميم صفحة غلاف احترافية بالصور.
+  </div>
+</section>
+
+<footer>
+  SUNSHINE T ACADEMY — WORD SKILLS — LAW FACULTY — LECTURE 03 / 10 — REVIEW SHEET
+</footer>
+
+</div>
+</body>
+</html>
